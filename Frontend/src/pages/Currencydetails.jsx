@@ -2,6 +2,7 @@ import { MapPin, Minus, Plus } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function CurrencyDetail() {
   const { id } = useParams();
@@ -20,11 +21,11 @@ export default function CurrencyDetail() {
     const fetchData = async () => {
       try {
         const currencyRes = await axios.get(
-          `http://localhost:5000/api/currencies/${id}`
+          `${API_URL}/api/currencies/${id}`
         );
         setCurrency(currencyRes.data);
         setSelectedQuantity(currencyRes.data.amount > 0 ? 1 : 0); // start with 1 if available
-        const allRes = await axios.get("http://localhost:5000/api/currencies");
+        const allRes = await axios.get(`${API_URL}/api/currencies`);
         setAllCurrencies(allRes.data);
       } catch (err) {
         console.error("❌ Error fetching data:", err);
@@ -67,12 +68,12 @@ export default function CurrencyDetail() {
         rateInINR: currency?.rateInINR || 1,
       };
 
-      await axios.post("http://localhost:5000/api/bookings/book", payload, {
+      await axios.post(`${API_URL}/api/bookings/book`, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       await axios.post(
-        "http://localhost:5000/api/email/send-booking-email",
+        `${API_URL}/api/email/send-booking-email`,
         {
           to: currency?.userId?.email,
           currency: currency?.currency,
@@ -109,7 +110,7 @@ export default function CurrencyDetail() {
           <img
             src={
               postedBy?.photo
-                ? `http://localhost:5000${postedBy.photo}`
+                ? `${API_URL}${postedBy.photo}`
                 : defaultPhoto
             }
             alt={postedBy?.fullName || "User"}
@@ -133,7 +134,7 @@ export default function CurrencyDetail() {
           <img
             src={
               currency?.photo
-                ? `http://localhost:5000${currency.photo}`
+                ? `${API_URL}${currency.photo}`
                 : "https://via.placeholder.com/250"
             }
             alt={currency?.currency || "Currency"}

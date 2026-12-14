@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function Order() {
   const [orders, setOrders] = useState([]);
@@ -11,7 +12,7 @@ export default function Order() {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/bookings/cart", {
+        const res = await axios.get(`${API_URL}/api/bookings/cart`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -31,13 +32,13 @@ export default function Order() {
   useEffect(() => {
     const fetchCurrencies = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/currencies", {
+        const res = await axios.get(`${API_URL}/api/currencies`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         const loaded = res.data.map((c) => ({
           id: c._id,
-          src: `http://localhost:5000${c.photo}`,
+          src: `${API_URL}${c.photo}`,
           currency: c.currency,
           rate: c.rateInINR,
         }));
@@ -54,7 +55,7 @@ export default function Order() {
   // Delete booking + send cancel email
  const handleRemove = async (bookingId) => {
   try {
-    await axios.delete(`http://localhost:5000/api/bookings/${bookingId}`, {
+    await axios.delete(`${API_URL}/api/bookings/${bookingId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function Register() {
   const [showForm, setShowForm] = useState(false);
@@ -78,7 +79,7 @@ export default function Register() {
     }
 
     console.log("Register data:", Object.fromEntries(data));
-    axios.post("http://localhost:5000/api/auth/register", data, {
+    axios.post(`${API_URL}/api/auth/register`, data, {
   headers: { "Content-Type": "multipart/form-data" },
 })
 .then((res) => {

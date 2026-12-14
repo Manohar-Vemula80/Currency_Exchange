@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { PlusCircle, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function PostPage() {
   const [photos, setPhotos] = useState([]);
@@ -14,14 +15,14 @@ useEffect(() => {
   const fetchMyCurrencies = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://localhost:5000/api/currencies/my", {
+      const res = await axios.get(`${API_URL}/api/currencies/my`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       // ✅ Use "c" instead of "res"
       const loaded = res.data.map((c) => ({
         id: c._id,
-        src: `http://localhost:5000${c.photo}`,
+        src: `${API_URL}${c.photo}`,
         currency: c.currency,
         rate: c.rateInINR,
         quantity: c.amount,
@@ -57,7 +58,7 @@ useEffect(() => {
       formData.append("photo", file);
 
       const token = localStorage.getItem("token");
-      const res = await axios.post("http://localhost:5000/api/currencies", formData, {
+      const res = await axios.post(`${API_URL}/api/currencies`, formData, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
@@ -71,7 +72,7 @@ useEffect(() => {
         ...prev,
         {
           id: posted._id,
-          src: `http://localhost:5000${posted.photo}`,
+          src: `${API_URL}${posted.photo}`,
           currency: posted.currency,
           rate: posted.rateInINR,
           quantity: posted.amount,
@@ -93,7 +94,7 @@ useEffect(() => {
   const handleDelete = async (id) => {
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/api/currencies/${id}`, {
+      await axios.delete(`${API_URL}/api/currencies/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setPhotos(photos.filter((p) => p.id !== id));

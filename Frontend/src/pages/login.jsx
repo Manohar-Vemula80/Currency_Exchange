@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function Login() {
   const [showForm, setShowForm] = useState(false);
@@ -41,7 +42,7 @@ export default function Login() {
     setSuccessMsg("");
 
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", formData);
+      const res = await axios.post(`${API_URL}/api/auth/login`, formData);
 
       setSuccessMsg("Login successful!");
       console.log("Login response:", res.data);

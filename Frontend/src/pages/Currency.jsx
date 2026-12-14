@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 // import { Link } from "react-router-dom";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 export default function ProductPage() {
   const [search, setSearch] = useState("");
@@ -15,14 +16,14 @@ export default function ProductPage() {
     const fetchCurrencies = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:5000/api/currencies", {
+        const res = await axios.get(`${API_URL}/api/currencies`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         // format photos same as PostPage
         const loaded = res.data.map((c) => ({
           id: c._id,
-          src: `http://localhost:5000${c.photo}`,
+          src: `${API_URL}${c.photo}`,
           currency: c.currency,
           rate: c.rateInINR,
           quantity: c.amount,

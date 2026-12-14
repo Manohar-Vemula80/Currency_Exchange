@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { LogOut } from "lucide-react";
+import { API_URL } from "../config";
 
 export default function Profile() {
   const defaultPhoto =
@@ -23,7 +24,7 @@ export default function Profile() {
     if (!token) return;
 
     axios
-      .get("http://localhost:5000/api/auth/me", {
+      .get(`${API_URL}/api/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -33,7 +34,7 @@ export default function Profile() {
           email: u.email,
           address: u.address,
           phone: u.phone,
-          photo: u.photo ? `http://localhost:5000${u.photo}` : defaultPhoto,
+          photo: u.photo ? `${API_URL}${u.photo}` : defaultPhoto,
         });
       })
       .catch((err) => console.error("❌ Error fetching user:", err));
@@ -45,7 +46,7 @@ export default function Profile() {
     if (!token) return;
 
     axios
-      .get("http://localhost:5000/api/currencies/my", {
+      .get(`${API_URL}/api/currencies/my`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
