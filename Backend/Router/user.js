@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { getMe, protect } = require("../Controller/user");
 
-const { validateRequest } = require("../middleware/validate");
+const { validateRequest } = require("../Middleware/validate");
 const { registerUser, loginUser } = require("../Controller/user");
 
 const router = express.Router();
